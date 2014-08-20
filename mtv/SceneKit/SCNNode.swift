@@ -47,12 +47,12 @@ extension SCNNode {
         self.addAnimation(animation, forKey: "rotation")
     }
 
-    func flash(color: NSColor, duration: Double = 0.2) {
+    func flash(color: NSColor, duration: Double = 0.4) {
         let material = self.geometry.materials[0] as SCNMaterial
         let maybeColor: AnyObject!  = material.diffuse.contents
         if maybeColor is NSColor {
             let originalColor = maybeColor as NSColor
-            material.addColorAnimation([color, originalColor], duration: duration, repeatCount: 1, timingFunction: CAMediaTimingFunction(name: kCAMediaTimingFunctionEaseOut))
+            material.addColorAnimation([color, originalColor], duration: duration, repeatCount: 0, timingFunction: CAMediaTimingFunction(name: kCAMediaTimingFunctionEaseOut))
         }
     }
 }

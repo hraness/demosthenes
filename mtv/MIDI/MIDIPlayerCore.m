@@ -85,7 +85,9 @@ static void readProc(const MIDIPacketList *pktlist, void *refCon, void *connRefC
         packet = MIDIPacketNext(packet);
     }
 
-    [delegate didReceivePackets:[packets copy]];
+    if ([packets count] > 0) {
+        [delegate didReceivePackets:[packets copy]];
+    }
 }
 
 
